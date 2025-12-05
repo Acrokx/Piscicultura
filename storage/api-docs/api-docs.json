@@ -1,0 +1,729 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Piscicultura API",
+        "description": "API para el sistema de piscicultura",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api",
+            "description": "Servidor de desarrollo"
+        }
+    ],
+    "paths": {
+        "/api/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register a new user",
+                "operationId": "8a56853624e025573120a09a4c75d468",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "minLength": 8
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User registered successfully"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                }
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login user",
+                "operationId": "a3b306d14572d1f4bd6c064b3233e7b8",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/dashboard/chart-data": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Get chart data for dashboard",
+                "operationId": "57e1e55a67dcd66505db526b8fed930f",
+                "responses": {
+                    "200": {
+                        "description": "Chart data"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/especies": {
+            "get": {
+                "tags": [
+                    "Especies"
+                ],
+                "summary": "Get all especies with filters",
+                "operationId": "83e986d796b799ebb5bc2f62f3f70bf2",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Filter by nombre",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of especies"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Especies"
+                ],
+                "summary": "Create a new especie",
+                "operationId": "92c2db357a22e35c3c3caa6c7cc25442",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "nombre_cientifico",
+                                    "tiempo_cosecha"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string"
+                                    },
+                                    "nombre_cientifico": {
+                                        "type": "string"
+                                    },
+                                    "tiempo_cosecha": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Especie created"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/especies/{especie}": {
+            "get": {
+                "tags": [
+                    "Especies"
+                ],
+                "summary": "Get a specific especie",
+                "operationId": "ce821521e1e36420a2e9c6a0cad2bcd5",
+                "parameters": [
+                    {
+                        "name": "especie",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Especie details"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Especies"
+                ],
+                "summary": "Update an especie",
+                "operationId": "3927c5ecfffc2f51af08c3f2366a1864",
+                "parameters": [
+                    {
+                        "name": "especie",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "nombre_cientifico",
+                                    "tiempo_cosecha"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string"
+                                    },
+                                    "nombre_cientifico": {
+                                        "type": "string"
+                                    },
+                                    "tiempo_cosecha": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Especie updated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Especies"
+                ],
+                "summary": "Delete an especie",
+                "operationId": "de7595e0af053901e25f25a02ae77242",
+                "parameters": [
+                    {
+                        "name": "especie",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Especie deleted"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/estanques": {
+            "get": {
+                "tags": [
+                    "Estanques"
+                ],
+                "summary": "Get all estanques with filters",
+                "operationId": "14df7ee248c2f9de95a35b6328b3127f",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Filter by nombre",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tipo",
+                        "in": "query",
+                        "description": "Filter by tipo",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of estanques"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Estanques"
+                ],
+                "summary": "Create a new estanque",
+                "operationId": "dd74bd1f056d36241ef070e9a72ece05",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "area",
+                                    "tipo",
+                                    "capacidad_peces"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string"
+                                    },
+                                    "area": {
+                                        "type": "number"
+                                    },
+                                    "tipo": {
+                                        "type": "string"
+                                    },
+                                    "capacidad_peces": {
+                                        "type": "integer"
+                                    },
+                                    "photo": {
+                                        "description": "Photo file",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Estanque created"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/estanques/{estanque}": {
+            "get": {
+                "tags": [
+                    "Estanques"
+                ],
+                "summary": "Get a specific estanque",
+                "operationId": "4b3a04c3b4b9702df726aeff0e5dba76",
+                "parameters": [
+                    {
+                        "name": "estanque",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Estanque details"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Estanques"
+                ],
+                "summary": "Update an estanque",
+                "operationId": "0b5079e9a04fc7368b3c4375811e232a",
+                "parameters": [
+                    {
+                        "name": "estanque",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "area",
+                                    "tipo",
+                                    "capacidad_peces"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string"
+                                    },
+                                    "area": {
+                                        "type": "number"
+                                    },
+                                    "tipo": {
+                                        "type": "string"
+                                    },
+                                    "capacidad_peces": {
+                                        "type": "integer"
+                                    },
+                                    "photo": {
+                                        "description": "Photo file",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estanque updated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Estanques"
+                ],
+                "summary": "Delete an estanque",
+                "operationId": "cd1d8e661cb4cd9386163821255a30d4",
+                "parameters": [
+                    {
+                        "name": "estanque",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Estanque deleted"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/lotes": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Get all lotes with filters",
+                "operationId": "0bb575f5c36032c445a3ca5ee9131c79",
+                "parameters": [
+                    {
+                        "name": "especie_id",
+                        "in": "query",
+                        "description": "Filter by especie_id",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "estanque_id",
+                        "in": "query",
+                        "description": "Filter by estanque_id",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of lotes"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Create a new lote",
+                "operationId": "e8facbb615018d87d8a7fb9e0842e751",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "especie_id",
+                                    "estanque_id",
+                                    "cantidad",
+                                    "fecha_ingreso"
+                                ],
+                                "properties": {
+                                    "especie_id": {
+                                        "type": "integer"
+                                    },
+                                    "estanque_id": {
+                                        "type": "integer"
+                                    },
+                                    "cantidad": {
+                                        "type": "integer"
+                                    },
+                                    "fecha_ingreso": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote created"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/lotes/{lote}": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Get a specific lote",
+                "operationId": "95a70d88dd2c2adcb2c7480dd7e7c563",
+                "parameters": [
+                    {
+                        "name": "lote",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lote details"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Update a lote",
+                "operationId": "3cc25d50ae2b28a9dba32dea7e292414",
+                "parameters": [
+                    {
+                        "name": "lote",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "especie_id",
+                                    "estanque_id",
+                                    "cantidad",
+                                    "fecha_ingreso"
+                                ],
+                                "properties": {
+                                    "especie_id": {
+                                        "type": "integer"
+                                    },
+                                    "estanque_id": {
+                                        "type": "integer"
+                                    },
+                                    "cantidad": {
+                                        "type": "integer"
+                                    },
+                                    "fecha_ingreso": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Lote updated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Delete a lote",
+                "operationId": "f73cbbeef88ebaedfe51b8ac60d47093",
+                "parameters": [
+                    {
+                        "name": "lote",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lote deleted"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "API Endpoints for User Authentication"
+        },
+        {
+            "name": "Especies",
+            "description": "API Endpoints for Especies"
+        },
+        {
+            "name": "Estanques",
+            "description": "API Endpoints for Estanques"
+        },
+        {
+            "name": "Lotes",
+            "description": "API Endpoints for Lotes"
+        },
+        {
+            "name": "Dashboard",
+            "description": "Dashboard"
+        }
+    ]
+}
